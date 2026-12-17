@@ -1,10 +1,10 @@
 -- ============================================
--- DOWNLOAD DA IMAGEM
+-- DOWNLOAD DA IMAGEM (PatoHub)
 -- ============================================
-local url = "https://www.image2url.com/r2/default/images/1797195039420-7a51d172-01e1-4999-83fe-2babccaab924.jpg"
+local url = "https://www.image2url.com/r2/default/images/1797541219915-d6a14dcf-698b-42bb-a428-d7c13126e37a.jpg"
 local response = request({ Url = url, Method = "GET" })
-writefile("MT3Hub.jpg", response.Body)
-local ButtonImage = getcustomasset("MT3Hub.jpg")
+writefile("PatoHub.jpg", response.Body)
+local ButtonImage = getcustomasset("PatoHub.jpg")
 
 -- ============================================
 -- LIMPEZA
@@ -21,10 +21,10 @@ getgenv().Nousigi = true
 local DisableAnimation = game.Players.LocalPlayer.PlayerGui:FindFirstChild('TouchGui')
 
 -- ============================================
--- TEMA BRANCO + NOME PRETO
+-- TEMA AMARELO + NOME PRETO
 -- ============================================
 local T1UIColor = {
-    ["Border Color"] = Color3.fromRGB(210, 210, 210),
+    ["Border Color"] = Color3.fromRGB(200, 160, 20),
     ["Click Effect Color"] = Color3.fromRGB(0, 0, 0),
     ["Setting Icon Color"] = Color3.fromRGB(40, 40, 40),
     ["Logo Image"] = ButtonImage,
@@ -32,22 +32,22 @@ local T1UIColor = {
     ["Search Icon Highlight Color"] = Color3.fromRGB(0, 0, 0),
     ["GUI Text Color"] = Color3.fromRGB(0, 0, 0),
     ["Text Color"] = Color3.fromRGB(0, 0, 0),
-    ["Placeholder Text Color"] = Color3.fromRGB(130, 130, 130),
+    ["Placeholder Text Color"] = Color3.fromRGB(120, 120, 100),
     ["Title Text Color"] = Color3.fromRGB(0, 0, 0),
-    ["Background Main Color"] = Color3.fromRGB(255, 255, 255),
-    ["Background 1 Color"] = Color3.fromRGB(255, 255, 255),
+    ["Background Main Color"] = Color3.fromRGB(255, 220, 40),
+    ["Background 1 Color"] = Color3.fromRGB(255, 220, 40),
     ["Background 1 Transparency"] = 0,
-    ["Background 2 Color"] = Color3.fromRGB(245, 245, 245),
-    ["Background 3 Color"] = Color3.fromRGB(250, 250, 250),
+    ["Background 2 Color"] = Color3.fromRGB(250, 210, 30),
+    ["Background 3 Color"] = Color3.fromRGB(255, 225, 60),
     ["Background Image"] = "",
     ["Page Selected Color"] = Color3.fromRGB(0, 0, 0),
     ["Section Text Color"] = Color3.fromRGB(0, 0, 0),
     ["Section Underline Color"] = Color3.fromRGB(0, 0, 0),
     ["Toggle Border Color"] = Color3.fromRGB(0, 0, 0),
     ["Toggle Checked Color"] = Color3.fromRGB(0, 0, 0),
-    ["Toggle Desc Color"] = Color3.fromRGB(90, 90, 90),
+    ["Toggle Desc Color"] = Color3.fromRGB(80, 70, 20),
     ["Button Color"] = Color3.fromRGB(0, 0, 0),
-    ["Label Color"] = Color3.fromRGB(245, 245, 245),
+    ["Label Color"] = Color3.fromRGB(250, 210, 30),
     ["Dropdown Icon Color"] = Color3.fromRGB(40, 40, 40),
     ["Dropdown Selected Color"] = Color3.fromRGB(0, 0, 0),
     ["Dropdown Selected Check Color"] = Color3.fromRGB(0, 0, 0),
@@ -64,6 +64,7 @@ local T1UIColor = {
 getgenv().UIColor = T1UIColor
 getgenv().AllControls = {}
 getgenv().UIToggled = false
+getgenv().ReadyForGuiLoaded = false
 
 local Library = {}
 local Library_Function = {}
@@ -107,61 +108,65 @@ Library_Function.Gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 Library_Function.Gui.Name = 'Nousigi Hub GUI'
 Library_Function.Gui.Enabled = false
 Library_Function.Gui.ResetOnSpawn = false
+Library_Function.Gui.DisplayOrder = 100
 
 Library_Function.NotiGui = Instance.new('ScreenGui')
 Library_Function.NotiGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 Library_Function.NotiGui.Name = 'Nousigi Hub Notification'
 Library_Function.NotiGui.ResetOnSpawn = false
+Library_Function.NotiGui.DisplayOrder = 200
 
 Library_Function.HideGui = Instance.new('ScreenGui')
 Library_Function.HideGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 Library_Function.HideGui.Name = 'Nousigi Hub Btn'
 Library_Function.HideGui.ResetOnSpawn = false
-
-getgenv().ReadyForGuiLoaded = false
-spawn(function()
-    repeat task.wait() until getgenv().ReadyForGuiLoaded
-    if getgenv().UIToggled then
-        Library_Function.Gui.Enabled = true
-    end
-end)
+Library_Function.HideGui.DisplayOrder = 999
+Library_Function.HideGui.Enabled = true
 
 -- ============================================
--- BOTÃO FLUTUANTE
+-- BOTÃO FLUTUANTE (SEMPRE VISÍVEL)
 -- ============================================
 local btnHide = Instance.new('TextButton', Library_Function.HideGui)
+btnHide.Name = "FloatingButton"
 btnHide.BackgroundTransparency = 1
 btnHide.Text = ""
 btnHide.AnchorPoint = Vector2.new(0, 1)
 btnHide.Size = UDim2.new(0, 50, 0, 50)
 btnHide.Position = UDim2.new(0, 15, 1, -15)
+btnHide.ZIndex = 10
+btnHide.Active = true
+btnHide.Visible = true
 
 local btnHideFrame = Instance.new('Frame', btnHide)
 btnHideFrame.AnchorPoint = Vector2.new(0, 1)
 btnHideFrame.Size = UDim2.new(0, 50, 0, 50)
 btnHideFrame.Position = UDim2.new(0, 0, 1, 0)
-btnHideFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-btnHideFrame.BackgroundTransparency = getgenv().UIToggled and 0 or .25
+btnHideFrame.BackgroundColor3 = Color3.fromRGB(255, 220, 40)
+btnHideFrame.BackgroundTransparency = 0.15
+btnHideFrame.ZIndex = 10
 Instance.new("UICorner", btnHideFrame).CornerRadius = UDim.new(1, 0)
+
+local btnStroke = Instance.new("UIStroke", btnHideFrame)
+btnStroke.Color = Color3.fromRGB(200, 160, 20)
+btnStroke.Thickness = 2
 
 local imgHide = Instance.new('ImageLabel', btnHideFrame)
 imgHide.AnchorPoint = Vector2.new(.5, .5)
 imgHide.Position = UDim2.new(.5, 0, .5, 0)
-imgHide.Size = UDim2.new(1, -6, 1, -6)
+imgHide.Size = UDim2.new(1, -8, 1, -8)
 imgHide.BackgroundTransparency = 1
 imgHide.Image = ButtonImage
 imgHide.ScaleType = Enum.ScaleType.Fit
+imgHide.ZIndex = 11
 
 Library.ToggleUI = function()
     getgenv().UIToggled = not getgenv().UIToggled
-    TweenService:Create(btnHideFrame, TweenInfo.new(DisableAnimation and 0 or .25), {
-        BackgroundTransparency = getgenv().UIToggled and 0 or .25
-    }):Play()
-    if game.CoreGui:FindFirstChild("Nousigi Hub GUI") then
-        for _, b in ipairs(game.CoreGui:GetChildren()) do
-            if b.Name == "Nousigi Hub GUI" then b.Enabled = getgenv().UIToggled end
-        end
+    if Library_Function.Gui then
+        Library_Function.Gui.Enabled = getgenv().UIToggled
     end
+    TweenService:Create(btnHideFrame, TweenInfo.new(DisableAnimation and 0 or .25), {
+        BackgroundTransparency = getgenv().UIToggled and 0 or 0.15
+    }):Play()
 end
 
 Library.DestroyUI = function()
@@ -218,6 +223,7 @@ NotiContainer.AnchorPoint = Vector2.new(1, 1)
 NotiContainer.BackgroundTransparency = 1
 NotiContainer.Position = UDim2.new(1, -5, 1, -5)
 NotiContainer.Size = UDim2.new(0, 350, 1, -10)
+NotiContainer.ZIndex = 5
 NotiList.Parent = NotiContainer
 NotiList.SortOrder = Enum.SortOrder.LayoutOrder
 NotiList.VerticalAlignment = Enum.VerticalAlignment.Bottom
@@ -242,10 +248,10 @@ local libCreateNoti = function(Setting)
     Noticontainer.Position = UDim2.new(1, 0, 0, 0)
     Noticontainer.Size = UDim2.new(1, 0, 1, 6)
     Noticontainer.AutomaticSize = Enum.AutomaticSize.Y
-    Noticontainer.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    Noticontainer.BackgroundColor3 = Color3.fromRGB(255, 220, 40)
     Instance.new("UICorner", Noticontainer).CornerRadius = UDim.new(0, 4)
     local stroke = Instance.new("UIStroke", Noticontainer)
-    stroke.Color = Color3.fromRGB(220, 220, 220)
+    stroke.Color = Color3.fromRGB(200, 160, 20)
 
     local Topnoti = Instance.new("Frame", Noticontainer)
     Topnoti.BackgroundTransparency = 1
@@ -267,7 +273,7 @@ local libCreateNoti = function(Setting)
     TextLabelNoti.TextXAlignment = Enum.TextXAlignment.Left
     TextLabelNoti.RichText = true
     TextLabelNoti.TextColor3 = Color3.fromRGB(0, 0, 0)
-    TextLabelNoti.Text = '<font color="rgb(0,0,0)">Hub</font> ' .. tostring(TitleNameNoti)
+    TextLabelNoti.Text = '<font color="rgb(0,0,0)">PATO HUB</font> ' .. tostring(TitleNameNoti)
 
     local CloseContainer = Instance.new("Frame", Topnoti)
     CloseContainer.AnchorPoint = Vector2.new(1, 0.5)
@@ -299,7 +305,7 @@ local libCreateNoti = function(Setting)
         TextLabelNoti2.TextXAlignment = Enum.TextXAlignment.Left
         TextLabelNoti2.TextWrapped = true
         TextLabelNoti2.AutomaticSize = Enum.AutomaticSize.Y
-        TextLabelNoti2.TextColor3 = Color3.fromRGB(60, 60, 60)
+        TextLabelNoti2.TextColor3 = Color3.fromRGB(60, 50, 20)
     end
 
     local function remove()
@@ -326,7 +332,7 @@ end
 -- CREATE WINDOW
 -- ============================================
 function Library:CreateWindow(Setting)
-    local TitleNameMain = Setting.Title or "Hub"
+    local TitleNameMain = Setting.Title or "PATO HUB"
     getgenv().MainDesc = Setting.Desc or Setting.Subtitle or ""
     if Setting.Image then getgenv().UIColor["Logo Image"] = Setting.Image end
 
@@ -339,13 +345,13 @@ function Library:CreateWindow(Setting)
     makeDraggable(Main, Main)
 
     local MainContainer = Instance.new("ImageLabel", Main)
-    MainContainer.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    MainContainer.BackgroundColor3 = Color3.fromRGB(255, 220, 40)
     MainContainer.Size = UDim2.new(1, 0, 1, 0)
     MainContainer.Image = ""
     Instance.new("UICorner", MainContainer).CornerRadius = UDim.new(0, 5)
     local uistr = Instance.new("UIStroke", MainContainer)
     uistr.Thickness = 1
-    uistr.Color = Color3.fromRGB(210, 210, 210)
+    uistr.Color = Color3.fromRGB(200, 160, 20)
 
     getgenv().ReadyForGuiLoaded = true
 
@@ -364,7 +370,7 @@ function Library:CreateWindow(Setting)
     TopMain.Size = UDim2.new(1, 0, 0, 25)
 
     local TopStroke = Instance.new("Frame", TopMain)
-    TopStroke.BackgroundColor3 = Color3.fromRGB(220, 220, 220)
+    TopStroke.BackgroundColor3 = Color3.fromRGB(200, 160, 20)
     TopStroke.BorderSizePixel = 0
     TopStroke.Position = UDim2.new(0, 0, 1, -1)
     TopStroke.Size = UDim2.new(1, 0, 0, 1)
@@ -384,15 +390,16 @@ function Library:CreateWindow(Setting)
     TextLabelMain.TextSize = 16
     TextLabelMain.TextXAlignment = Enum.TextXAlignment.Left
     TextLabelMain.TextColor3 = Color3.fromRGB(0, 0, 0)
-    TextLabelMain.Text = '<font color="rgb(0,0,0)">' .. TitleNameMain .. '</font> ' .. tostring(getgenv().MainDesc or "")
+    -- 🔥 NOME "PATO HUB" + descrição (ex: "| Blox Fruits")
+    TextLabelMain.Text = '<font color="rgb(0,0,0)">PATO HUB</font> ' .. tostring(getgenv().MainDesc or "")
 
     local PageControl = Instance.new("Frame", Concacmain)
     PageControl.Position = UDim2.new(0, 5, 0, 0)
     PageControl.Size = UDim2.new(0, 180, 0, 325)
-    PageControl.BackgroundColor3 = Color3.fromRGB(250, 250, 250)
+    PageControl.BackgroundColor3 = Color3.fromRGB(250, 210, 30)
     Instance.new("UICorner", PageControl).CornerRadius = UDim.new(0, 4)
     local ps = Instance.new("UIStroke", PageControl)
-    ps.Color = Color3.fromRGB(220, 220, 220)
+    ps.Color = Color3.fromRGB(200, 160, 20)
 
     local ControlList = Instance.new("ScrollingFrame", PageControl)
     ControlList.Active = true
@@ -409,19 +416,20 @@ function Library:CreateWindow(Setting)
     UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
     UIListLayout.Padding = UDim.new(0, 5)
 
+    -- 🔥 TÍTULO LATERAL = PATO HUB
     local ControlTitle = Instance.new("TextLabel", PageControl)
     ControlTitle.BackgroundTransparency = 1
     ControlTitle.Position = UDim2.new(0, 5, 0, 0)
     ControlTitle.Size = UDim2.new(1, 0, 0, 25)
     ControlTitle.Font = Enum.Font.GothamBold
-    ControlTitle.Text = TitleNameMain
+    ControlTitle.Text = "PATO HUB"
     ControlTitle.TextSize = 14
     ControlTitle.TextXAlignment = Enum.TextXAlignment.Left
     ControlTitle.TextColor3 = Color3.fromRGB(0, 0, 0)
 
     local PageSearch = Instance.new("Frame", PageControl)
     PageSearch.AnchorPoint = Vector2.new(1, 0)
-    PageSearch.BackgroundColor3 = Color3.fromRGB(245, 245, 245)
+    PageSearch.BackgroundColor3 = Color3.fromRGB(250, 210, 30)
     PageSearch.Position = UDim2.new(1, -5, 0, 5)
     PageSearch.Size = UDim2.new(0, 170, 0, 25)
     PageSearch.ClipsDescendants = true
@@ -445,7 +453,7 @@ function Library:CreateWindow(Setting)
     SearchBox.Position = UDim2.new(0, 30, 0, 0)
     SearchBox.Size = UDim2.new(1, -30, 1, 0)
     SearchBox.Font = Enum.Font.GothamBold
-    SearchBox.PlaceholderColor3 = Color3.fromRGB(130, 130, 130)
+    SearchBox.PlaceholderColor3 = Color3.fromRGB(120, 120, 100)
     SearchBox.PlaceholderText = "Search..."
     SearchBox.Text = ""
     SearchBox.TextColor3 = Color3.fromRGB(0, 0, 0)
@@ -561,13 +569,13 @@ function Library:CreateWindow(Setting)
         local CurrentPage = PageCounter
         PageCounter = PageCounter + 1
         PageContainer.Name = "Page" .. CurrentPage
-        PageContainer.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+        PageContainer.BackgroundColor3 = Color3.fromRGB(255, 220, 40)
         PageContainer.Position = UDim2.new(0, 190, 0, 30)
         PageContainer.Size = UDim2.new(0, 435, 0, 325)
         PageContainer.LayoutOrder = LayoutOrder
         Instance.new("UICorner", PageContainer).CornerRadius = UDim.new(0, 4)
         local pstroke = Instance.new("UIStroke", PageContainer)
-        pstroke.Color = Color3.fromRGB(220, 220, 220)
+        pstroke.Color = Color3.fromRGB(200, 160, 20)
 
         local PageTitle = Instance.new("TextLabel", PageContainer)
         PageTitle.BackgroundTransparency = 1
@@ -626,11 +634,11 @@ function Library:CreateWindow(Setting)
             local Section = Instance.new("Frame", PageList)
             Section.Name = Section_Name .. "_Dot"
             Section.Size = UDim2.new(1, -5, 0, 30)
-            Section.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            Section.BackgroundColor3 = Color3.fromRGB(255, 220, 40)
             Section.ClipsDescendants = true
             Instance.new("UICorner", Section).CornerRadius = UDim.new(0, 4)
             local sstroke = Instance.new("UIStroke", Section)
-            sstroke.Color = Color3.fromRGB(220, 220, 220)
+            sstroke.Color = Color3.fromRGB(200, 160, 20)
 
             local Topsec = Instance.new("Frame", Section)
             Topsec.BackgroundTransparency = 1
@@ -745,7 +753,7 @@ function Library:CreateWindow(Setting)
                     ToggleDesc.TextWrapped = true
                     ToggleDesc.TextXAlignment = Enum.TextXAlignment.Left
                     ToggleDesc.AutomaticSize = Enum.AutomaticSize.Y
-                    ToggleDesc.TextColor3 = Color3.fromRGB(90, 90, 90)
+                    ToggleDesc.TextColor3 = Color3.fromRGB(80, 70, 20)
                 end
 
                 local ToggleTitle = Instance.new("TextLabel", TogFrame1)
@@ -805,12 +813,12 @@ function Library:CreateWindow(Setting)
 
                 local RowBG = Instance.new("Frame", Button)
                 RowBG.AnchorPoint = Vector2.new(0.5, 0.5)
-                RowBG.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+                RowBG.BackgroundColor3 = Color3.fromRGB(255, 220, 40)
                 RowBG.Position = UDim2.new(0.5, 0, 0.5, 0)
                 RowBG.Size = UDim2.new(1, -10, 1, 0)
                 Instance.new("UICorner", RowBG).CornerRadius = UDim.new(0, 10)
                 local bstroke = Instance.new("UIStroke", RowBG)
-                bstroke.Color = Color3.fromRGB(220, 220, 220)
+                bstroke.Color = Color3.fromRGB(200, 160, 20)
 
                 local TextColor = Instance.new("TextLabel", RowBG)
                 TextColor.BackgroundTransparency = 1
@@ -858,7 +866,7 @@ function Library:CreateWindow(Setting)
                 local LabelBG = Instance.new("Frame", LabelFrame)
                 LabelBG.AnchorPoint = Vector2.new(0.5, 0)
                 LabelBG.AutomaticSize = Enum.AutomaticSize.Y
-                LabelBG.BackgroundColor3 = Color3.fromRGB(248, 248, 248)
+                LabelBG.BackgroundColor3 = Color3.fromRGB(250, 210, 30)
                 LabelBG.Position = UDim2.new(0.5, 0, 0, 0)
                 LabelBG.Size = UDim2.new(1, -10, 0, 0)
                 Instance.new("UICorner", LabelBG).CornerRadius = UDim.new(0, 6)
@@ -902,21 +910,21 @@ function Library:CreateWindow(Setting)
                 Dropdownbg.Position = UDim2.new(0.5, 0, 0.5, 0)
                 Dropdownbg.Size = UDim2.new(1, -10, 1, 0)
                 Dropdownbg.ClipsDescendants = true
-                Dropdownbg.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+                Dropdownbg.BackgroundColor3 = Color3.fromRGB(255, 220, 40)
                 Instance.new("UICorner", Dropdownbg).CornerRadius = UDim.new(0, 4)
                 local dstroke = Instance.new("UIStroke", Dropdownbg)
-                dstroke.Color = Color3.fromRGB(220, 220, 220)
+                dstroke.Color = Color3.fromRGB(200, 160, 20)
 
                 local Topdrop = Instance.new("Frame", Dropdownbg)
                 Topdrop.Size = UDim2.new(1, 0, 0, 25)
-                Topdrop.BackgroundColor3 = Color3.fromRGB(250, 250, 250)
+                Topdrop.BackgroundColor3 = Color3.fromRGB(250, 210, 30)
                 Instance.new("UICorner", Topdrop).CornerRadius = UDim.new(0, 4)
 
                 local Dropdowntitle
                 if Search then
                     Dropdowntitle = Instance.new("TextBox")
                     Dropdowntitle.PlaceholderText = Title
-                    Dropdowntitle.PlaceholderColor3 = Color3.fromRGB(130, 130, 130)
+                    Dropdowntitle.PlaceholderColor3 = Color3.fromRGB(120, 120, 100)
                 else
                     Dropdowntitle = Instance.new("TextLabel")
                     Dropdowntitle.Text = Title
@@ -1006,7 +1014,7 @@ function Library:CreateWindow(Setting)
 
                             local itembg = Instance.new("Frame", item)
                             itembg.AnchorPoint = Vector2.new(0.5, 0.5)
-                            itembg.BackgroundColor3 = val and Color3.fromRGB(0, 0, 0) or Color3.fromRGB(245, 245, 245)
+                            itembg.BackgroundColor3 = val and Color3.fromRGB(0, 0, 0) or Color3.fromRGB(250, 210, 30)
                             itembg.BackgroundTransparency = val and 0.5 or 0
                             itembg.Position = UDim2.new(0.5, 0, 0.5, 0)
                             itembg.Size = UDim2.new(1, 0, 1, 0)
@@ -1040,7 +1048,7 @@ function Library:CreateWindow(Setting)
                             btn.MouseButton1Click:Connect(function()
                                 ListNew[name] = not ListNew[name]
                                 chk.ImageTransparency = ListNew[name] and 0 or 1
-                                itembg.BackgroundColor3 = ListNew[name] and Color3.fromRGB(0, 0, 0) or Color3.fromRGB(245, 245, 245)
+                                itembg.BackgroundColor3 = ListNew[name] and Color3.fromRGB(0, 0, 0) or Color3.fromRGB(250, 210, 30)
                                 itembg.BackgroundTransparency = ListNew[name] and 0.5 or 0
                                 lbl.TextColor3 = ListNew[name] and Color3.fromRGB(255,255,255) or Color3.fromRGB(0,0,0)
                                 if Callback then Callback(name, ListNew[name]) end
@@ -1055,7 +1063,7 @@ function Library:CreateWindow(Setting)
 
                             local itembg = Instance.new("Frame", item)
                             itembg.AnchorPoint = Vector2.new(0.5, 0.5)
-                            itembg.BackgroundColor3 = Color3.fromRGB(245, 245, 245)
+                            itembg.BackgroundColor3 = Color3.fromRGB(250, 210, 30)
                             itembg.Position = UDim2.new(0.5, 0, 0.5, 0)
                             itembg.Size = UDim2.new(1, 0, 1, 0)
                             Instance.new("UICorner", itembg).CornerRadius = UDim.new(0, 4)
@@ -1110,10 +1118,10 @@ function Library:CreateWindow(Setting)
                 SliderBG.AnchorPoint = Vector2.new(0.5, 0.5)
                 SliderBG.Position = UDim2.new(0.5, 0, 0.5, 0)
                 SliderBG.Size = UDim2.new(1, -5, 1, 0)
-                SliderBG.BackgroundColor3 = Color3.fromRGB(250, 250, 250)
+                SliderBG.BackgroundColor3 = Color3.fromRGB(250, 210, 30)
                 Instance.new("UICorner", SliderBG).CornerRadius = UDim.new(0, 4)
                 local ssl = Instance.new("UIStroke", SliderBG)
-                ssl.Color = Color3.fromRGB(220, 220, 220)
+                ssl.Color = Color3.fromRGB(200, 160, 20)
 
                 local SliderTitle = Instance.new("TextLabel", SliderBG)
                 SliderTitle.BackgroundTransparency = 1
@@ -1129,7 +1137,7 @@ function Library:CreateWindow(Setting)
                 SliderBar.AnchorPoint = Vector2.new(0.5, 0.5)
                 SliderBar.Position = UDim2.new(0.5, 0, 0.5, 14)
                 SliderBar.Size = UDim2.new(0.9, 0, 0, 6)
-                SliderBar.BackgroundColor3 = Color3.fromRGB(230, 230, 230)
+                SliderBar.BackgroundColor3 = Color3.fromRGB(220, 180, 20)
                 Instance.new("UICorner", SliderBar).CornerRadius = UDim.new(1, 0)
 
                 local Bar = Instance.new("Frame", SliderBar)
@@ -1147,7 +1155,7 @@ function Library:CreateWindow(Setting)
                 Sliderboxframe.AnchorPoint = Vector2.new(1, 0)
                 Sliderboxframe.Position = UDim2.new(1, -10, 0, 5)
                 Sliderboxframe.Size = UDim2.new(0.25, 0, 0, 25)
-                Sliderboxframe.BackgroundColor3 = Color3.fromRGB(245, 245, 245)
+                Sliderboxframe.BackgroundColor3 = Color3.fromRGB(250, 210, 30)
                 Instance.new("UICorner", Sliderboxframe).CornerRadius = UDim.new(0, 4)
 
                 local Sliderbox_2 = Instance.new("TextBox", Sliderboxframe)
@@ -1238,8 +1246,19 @@ function Library:CreateWindow(Setting)
 end
 
 -- ============================================
--- 🔥 ESSENCIAL: RETORNAR A LIBRARY
--- Sem isso o loadstring retorna nil e o CreateWindow falha!
+-- 🔥 CRIAR JANELA AUTOMATICAMENTE
+-- ============================================
+if not getgenv().NoAutoCreate then
+    local Window = Library:CreateWindow({
+        Title = "PATO HUB",
+        Desc = "| Blox Fruits"
+    })
+    getgenv().Window = Window
+    Library.ToggleUI()
+end
+
+-- ============================================
+-- RETORNAR LIBRARY
 -- ============================================
 getgenv().Library = Library
 return Library
